@@ -10,28 +10,26 @@ export type TerminalLine = {
 
 const PALETTES = {
   dark: {
-    bg: "#111318",
-    ink: "#e6eaf2",
-    prompt: "#7dd3fc",
-    command: "#f8fafc",
-    success: "#4ade80",
-    warn: "#fbbf24",
-    error: "#f87171",
-    dim: "#7c8596",
-    highlightBg: "rgba(125, 211, 252, 0.12)",
-    highlightBorder: "#38bdf8",
+    bg: "#121316",
+    ink: "#E6EAF2",
+    prompt: "#7DD3FC",
+    command: "#F8FAFC",
+    success: "#4ADE80",
+    warn: "#FBBF24",
+    error: "#F87171",
+    dim: "#7C8596",
+    highlightBg: "rgba(255, 255, 255, 0.08)",
   },
   light: {
-    bg: "#fbfbfa",
-    ink: "#1e232b",
-    prompt: "#0369a1",
-    command: "#0f172a",
-    success: "#15803d",
-    warn: "#b45309",
-    error: "#b91c1c",
-    dim: "#6b7280",
-    highlightBg: "rgba(3, 105, 161, 0.08)",
-    highlightBorder: "#0284c7",
+    bg: "#FBFBFA",
+    ink: "#1E232B",
+    prompt: "#0369A1",
+    command: "#0F172A",
+    success: "#15803D",
+    warn: "#B45309",
+    error: "#B91C1C",
+    dim: "#6B7280",
+    highlightBg: "rgba(15, 23, 42, 0.06)",
   },
 } as const;
 
@@ -40,7 +38,7 @@ export function TerminalFrame({
   title = "zsh — workspace",
   theme = "dark",
   lines,
-  fontSize = 13.5,
+  fontSize = 14,
   style,
   children,
 }: {
@@ -60,16 +58,16 @@ export function TerminalFrame({
       style={style}
       bodyStyle={{
         background: p.bg,
-        padding: "16px 20px 20px",
+        padding: "18px 22px 22px",
         fontFamily:
           "'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
         fontSize,
-        lineHeight: 1.65,
+        lineHeight: 1.68,
         color: p.ink,
       }}
     >
       {lines ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
           {lines.map((line, i) => {
             const kind = line.kind ?? "output";
             const color =
@@ -90,15 +88,12 @@ export function TerminalFrame({
                 style={{
                   whiteSpace: "pre-wrap",
                   wordBreak: "break-word",
-                  padding: line.highlight ? "2px 10px" : "0 10px",
+                  padding: line.highlight ? "3px 10px" : "0 10px",
                   margin: "0 -10px",
                   borderRadius: 6,
                   background: line.highlight ? p.highlightBg : "transparent",
-                  borderLeft: line.highlight
-                    ? `2.5px solid ${p.highlightBorder}`
-                    : "2.5px solid transparent",
                   color,
-                  fontWeight: kind === "command" ? 600 : 400,
+                  fontWeight: kind === "command" || line.highlight ? 600 : 400,
                 }}
               >
                 {kind === "command" && (

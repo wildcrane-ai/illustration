@@ -26,8 +26,8 @@ Pick the base mode that matches the subject and available sources; fall back to 
 
 Layer onto any base mode only when it sharpens comprehension:
 
-- **Callouts & before/after**: overlay vector numbered badges, arrows, focus rings, zoomed loupes, or split before/after comparisons on screenshots, photos, or graphics ([capture-and-composites.md](references/capture-and-composites.md#callouts-and-before-after-add-on)).
-- **Device & UI frames**: selectively reuse the zero-dependency TSX frames in `assets/frames/` (copy the needed file beside your TSX entry for relative offline imports)—[DeviceFrames.tsx](assets/frames/DeviceFrames.tsx) (`MacBookProFrame`, `IPadProFrame`, `IPhone16ProFrame`, `ScaledScreen`), responsive [MacWindowFrame.tsx](assets/frames/MacWindowFrame.tsx), [TerminalFrame.tsx](assets/frames/TerminalFrame.tsx), and [XPostCard.tsx](assets/frames/XPostCard.tsx).
+- **Callouts & before/after**: overlay non-overlapping vector numbered badges, arrows, focus rings, zoomed loupes, or split before/after comparisons on screenshots, photos, or graphics, routing connectors through open whitespace ([capture-and-composites.md](references/capture-and-composites.md#callouts-and-before-after-add-on)).
+- **Device & UI frames**: selectively reuse the zero-dependency TSX frames in `assets/frames/` (copy the needed file beside your TSX entry for relative offline imports)—[DeviceFrames.tsx](assets/frames/DeviceFrames.tsx) (`MacBookProFrame`, `IPadProFrame`, `IPadMiniFrame`, `IPhone16ProFrame`, `ScaledScreen`), [MacWindowFrame.tsx](assets/frames/MacWindowFrame.tsx), [TerminalFrame.tsx](assets/frames/TerminalFrame.tsx), and [XPostCard.tsx](assets/frames/XPostCard.tsx). Mount borderless UI flush inside frames without nested double edges, and size standalone social cards (such as `XPostCard`) tightly to their natural dimensions without outer backdrops.
 
 ## Visual direction (reference-first)
 
@@ -35,9 +35,11 @@ Before authoring code or prompts, anchor the visual system in a real reference p
 
 ## Core rules
 
+- **Visual balance first**: achieve optical balance across margins, negative space, column heights, and shared grid edges before styling—never stretch text rails with awkward empty voids, break grid alignment, or clip content against frames.
 - **One idea per visual**: devote each graphic to one comparison, structure, claim, or flow; split complex subjects instead of crowding a single canvas.
 - **Factual and structural fidelity**: verify every entity, containment boundary, arrow direction, number, and quote against the source before rendering; never invent product UI or distort scale.
-- **Low density and whitespace**: keep labels short (1–3 words in diagrams and callouts) and leave prose explanations or long code blocks in surrounding text so every visual scans cleanly at reading width.
+- **Low density and legible type**: keep labels short (1–3 words in diagrams and callouts) and eliminate ant-sized micro-copy (tiny headers, footers, or decorative eyebrow tags)—either set text large enough to read cleanly at thumbnail width or omit it, leaving prose and long code in surrounding text.
+- **Social-safe branding**: avoid explicit URLs or bare domains (e.g. `example.com`) inside visuals intended for social platforms, where OCR filters often throttle external-link images; use the brand name or handle instead.
 - **Context-led consistency**: adapt visual style to the publication context without forcing one fixed aesthetic; keep palette, typography, aspect ratio, and stroke weight consistent across sibling visuals.
 - **Editable sources**: save each visual's editable source (HTML/SVG/TSX, chart script, or base image) beside its final compressed asset.
 
@@ -45,4 +47,4 @@ Before authoring code or prompts, anchor the visual system in a real reference p
 
 - **Render code visuals**: author standalone offline HTML/SVG/TSX at explicit target dimensions with local or system fonts; render to PNG with `akb tool capture <file> -o <dir> --viewport <w>x<h>` when available, or local headless Chromium/Playwright otherwise.
 - **Compress outputs**: run `node scripts/compress-images.mjs <files...>` (resolved from this Skill directory) on every final static image to produce web-ready WebP; pass `--format <jpg|png>` or `--max-width <px>` only when the destination requires it.
-- **Inspect at reading size**: view every compressed output at full size and target reading width, checking fidelity against source text, legibility, alignment, whitespace, and cross-image consistency; fix defects and recheck.
+- **Inspect at reading size**: view every compressed output at full size and thumbnail width, checking visual balance, edge clipping, alignment, legibility, factual fidelity, and cross-image consistency; fix defects and recheck.

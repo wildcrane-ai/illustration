@@ -1,8 +1,8 @@
 <h1 align="center">WildCrane Illustration Skill</h1>
 
 <p align="center">
-  <strong>开源的通用多模式配图 Agent Skill。</strong><br>
-  帮助 AI Agent 根据上下文选择最合适的配图方式——软件截图、真实照片、Meme 二创、AI 艺术、数据图表、终端/代码/对话卡片、引文卡片或编程图文合成——内置参考图驱动的视觉定调、零依赖 TSX 框组件与多后端图片压缩。
+  <strong>开源的多模式配图 Agent Skill。</strong><br>
+  按上下文在 8 种基础视觉模式与 2 类可叠加组件间精准路由，内置参考图驱动视觉定调、零依赖 TSX 设备/窗口框组件与多后端 WebP 压缩。
 </p>
 
 <p align="center">
@@ -11,9 +11,9 @@
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
-  <a href="#模式矩阵与可叠加组件">模式与组件</a> ·
-  <a href="#参考图驱动视觉定调">视觉定调</a> ·
-  <a href="#示例效果">示例效果</a> ·
+  <a href="#8-种基础视觉模式">8 种模式</a> ·
+  <a href="#设备框与叠加组件">设备框与叠加</a> ·
+  <a href="#核心机制">核心机制</a> ·
   <a href="#内置图片压缩">图片压缩</a> ·
   <a href="#开源协议">开源协议</a>
 </p>
@@ -22,111 +22,150 @@
 
 ## 快速开始
 
-支持**所有兼容 Agent Skills 规范的 AI Agent** —— 包括 Claude Code、Codex、Cursor、Windsurf、Antigravity、OpenCode、Claude Cowork、OpenClaw 等。
-
-通过 Skills CLI 一键安装：
+支持**所有兼容 Agent Skills 规范的 AI Agent** —— Claude Code、Codex、Cursor、Windsurf、Antigravity、OpenCode、Claude Cowork、OpenClaw 等。
 
 ```sh
 npx skills add wildcrane-ai/illustration
 ```
 
-安装后即可直接向 Agent 发出配图指令，例如：
+安装后即可直接向 Agent 下达配图指令：
 
-> 使用 `illustration` skill 为这篇技术博客制作 3 张风格统一的 WebP 配图：架构对比图、延迟与 Token 基准柱状图，以及一张精简终端执行日志卡片。
-
----
-
-## 为什么做这个 Skill
-
-自由发挥的配图提示词往往掉进两个坑：纯 AI 生图容易画错架构归属和产品界面，而无约束的代码画图又容易坍缩成「米色底 + 圆角白卡片 + 塞满小字」的模板味。
-
-`illustration` 用四条简洁原则解决这两个问题：
-
-- **上下文驱动的多模式路由**：按题材与素材条件从 8 种基础模式与 2 类可叠加组件中选择最合适的方式，而不是把所有配图硬塞进同一种工具。
-- **参考图优先（Reference-First）**：动笔前先锚定真实高审美参考（项目已有配图、精选风格库或公开编辑标杆），提炼网格、字体、60/30/10 配色、质感线条与视觉焦点 5 项基因，告别 AI 卡片味。
-- **结构准确与低信息密度**：一图一意，绘制前逐项核对实体归属、箭头方向与数据比例，图内标签控制在 1–3 个词，在阅读宽度下也能一眼扫懂。
-- **自包含且可跨环境复用**：内置零依赖 TSX 设备/窗口/终端/X 帖子框组件、环境自适应的生图与渲染回退链，以及内置多后端图片压缩脚本。
+> 使用 `illustration` skill 为这篇技术文章制作 3 张风格统一的 WebP 配图：工作流对比图、基准数据柱状图，以及一张聚焦终端日志卡片。
 
 ---
 
-## 模式矩阵与可叠加组件
+## 8 种基础视觉模式
 
-### 8 种基础模式
+以下全部样图均由本 Skill 为 [WildCrane](https://wildcrane.ai) 实战制作——按媒介特性匹配画幅，经 `scripts/compress-images.mjs` 压缩为 28–84 KB 的 WebP，并保留完整可编辑源文件。
 
-| 适用场景 | 模式 | 详细指南 |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>1. 软件截图（Software screenshot）</strong> · <a href="skills/illustration/references/capture-and-composites.md#software-screenshot">指南</a><br>
+      <sub>真实产品界面配 <code>MacBookProFrame</code>，杜绝 AI 伪造界面。</sub><br><br>
+      <img src="examples/01-screenshot-macbook.webp" alt="基于真实组件渲染的 WildCrane 看板界面，套用 MacBookProFrame 设备框" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>2. 真实照片（Real photo）</strong> · <a href="skills/illustration/references/capture-and-composites.md#real-photo">指南</a><br>
+      <sub>合规开源实拍图，统一裁切调色并配清晰大字标题栏。</sub><br><br>
+      <img src="examples/02-real-photo.webp" alt="极简黑白工作室桌面实拍图，配醒目 WildCrane 标题条" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>3. Meme 二创（Meme remix）</strong> · <a href="skills/illustration/references/ai-and-memes.md#meme-remix">指南</a><br>
+      <sub>基于真实经典梗图模板，叠加清晰排版文案。</sub><br><br>
+      <img src="examples/03-meme-remix.webp" alt="Drake 经典梗图二创：对比终端盲审千行 AI Diff 与审阅 WildCrane 可视化 Preview" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>4. AI 创意艺术（Creative art）</strong> · <a href="skills/illustration/references/ai-and-memes.md#creative-art">指南</a><br>
+      <sub>专用于编辑风封面与视觉隐喻，充裕留白、避免图内小字。</sub><br><br>
+      <img src="examples/04-creative-art.webp" alt="深炭黑棉纸底上的象牙白折纸鹤与朱砂橙冠羽，滑翔于三层半透明蓝图硫酸纸上方" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>5. 数据图表（Data chart）</strong> · <a href="skills/illustration/references/code-visuals.md#data-chart">指南</a><br>
+      <sub>代码精确绘制的零基线图表，展示官方 <code>STUDIO.md</code> 真实行数。</sub><br><br>
+      <img src="examples/05-data-chart.webp" alt="WildCrane 10 个官方工作室 STUDIO.md 真实行数的零基线横向柱状图" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>6. 终端、代码与对话片段</strong> · <a href="skills/illustration/references/code-visuals.md#terminal-code-and-chat-snippet">指南</a><br>
+      <sub>使用 <code>TerminalFrame</code> 与非对称编辑分栏，高亮关键执行行。</sub><br><br>
+      <img src="examples/06-terminal-frame.webp" alt="瑞士非对称分栏排版，右侧为深色 TerminalFrame 展示 Skill 安装与 WebP 压缩日志" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>7. 引文与证据摘录</strong> · <a href="skills/illustration/references/code-visuals.md#quote-and-evidence-excerpt">指南</a><br>
+      <sub>还原真实 X 详情页布局，按卡片自然比例紧贴裁切、无多余外框背景。</sub><br><br>
+      <img src="examples/07-x-post-card.webp" alt="使用真实 X 详情布局 XPostCard 呈现的 WildCrane 核心主张摘录卡片" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>8. 综合图形排版</strong><em>（默认兜底）</em> · <a href="skills/illustration/references/code-visuals.md#graphic-composition">指南</a><br>
+      <sub>通透的编辑风架构图与 2D/3D 信息排版，1–3 词短标签。</sub><br><br>
+      <img src="examples/08-graphic-composition.webp" alt="瑞士编辑风架构对比图：无约束 Agent 循环对比 WildCrane Studio 阶段性可视化预审" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## 设备框与叠加组件
+
+内置零依赖 TSX 框组件（`skills/illustration/assets/frames/`）与矢量标注能力，仅在能显著提升理解时按需叠加。`MacBookProFrame`、`TerminalFrame` 与 `XPostCard` 已见上方模式 1、6、7，其余框架与叠加示例如下：
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><code>IPhone16ProFrame</code></strong> · <a href="skills/illustration/assets/frames/DeviceFrames.tsx">DeviceFrames.tsx</a><br>
+      <sub>钛金属边框、灵动岛与状态栏，承接真实 WildCrane 移动端界面。</sub><br><br>
+      <img src="examples/09-iphone-frame.webp" alt="深色舞台上套用 IPhone16ProFrame 展示 WildCrane 移动端 Preview 审阅界面" />
+    </td>
+    <td width="50%" valign="top">
+      <strong><code>IPadProFrame</code> &amp; <code>IPadMiniFrame</code></strong> · <a href="skills/illustration/assets/frames/DeviceFrames.tsx">DeviceFrames.tsx</a><br>
+      <sub>M4 iPad Pro（11&quot;/13&quot;）超窄边硬件框与紧凑 iPad mini 框，支持横竖屏。</sub><br><br>
+      <img src="examples/10-ipad-frame.webp" alt="横屏 M4 IPadProFrame 展示 WildCrane 3D 模型预览与实时对话审阅面板" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><code>MacWindowFrame</code></strong> · <a href="skills/illustration/assets/frames/MacWindowFrame.tsx">MacWindowFrame.tsx</a><br>
+      <sub>还原 macOS 浅/深色应用与浏览器窗口质感，边角利落无重影。</sub><br><br>
+      <img src="examples/11-mac-window-frame.webp" alt="浅色 MacWindowFrame 承接 WildCrane STUDIO.md 原生预览界面与右侧要点栏" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>标注与前后对比叠加</strong> · <a href="skills/illustration/references/capture-and-composites.md#callouts-and-beforeafter-add-on">指南</a><br>
+      <sub>在真实截图上方叠加互不遮挡的 SVG 精准聚焦框与编号标注。</sub><br><br>
+      <img src="examples/12-callouts-overlay.webp" alt="在 WildCrane 真实预览与对话审阅界面上叠加 3 处互不遮挡的朱砂橙编号标注" />
+    </td>
+  </tr>
+</table>
+
+| 组件文件 | 导出组件 | 典型搭配场景 |
 | --- | --- | --- |
-| 真实产品界面（有源码或无源码） | **软件截图（Software screenshot）** | [capture-and-composites.md](skills/illustration/references/capture-and-composites.md#software-screenshot) |
-| 真实人物、场景、硬件或活动 | **真实照片（Real photo）** | [capture-and-composites.md](skills/illustration/references/capture-and-composites.md#real-photo) |
-| 社区共鸣、幽默反转与梗图表达 | **Meme 二创（Meme remix）** | [ai-and-memes.md](skills/illustration/references/ai-and-memes.md#meme-remix) |
-| 社论封面、概念隐喻或氛围艺术 | **创意艺术（Creative art）** | [ai-and-memes.md](skills/illustration/references/ai-and-memes.md#creative-art) |
-| 量化指标、趋势变化或性能基准 | **数据图表（Data chart）** | [code-visuals.md](skills/illustration/references/code-visuals.md#data-chart) |
-| CLI 日志、代码 Diff 或 Prompt/对话记录 | **终端 / 代码 / 对话卡片（Snippet）** | [code-visuals.md](skills/illustration/references/code-visuals.md#terminal-code-and-chat-snippet) |
-| 论文段落、X 帖子或文档高亮摘录 | **引文与证据摘录（Quote & excerpt）** | [code-visuals.md](skills/illustration/references/code-visuals.md#quote-and-evidence-excerpt) |
-| 结合文案、图像、排版与 2D/3D 示意的幻灯片式构图 | **图形合成（Graphic composition）** *（默认回退）* | [code-visuals.md](skills/illustration/references/code-visuals.md#graphic-composition) |
-
-### 2 类可叠加组件（Add-ons）
-
-按需叠加到任意基础模式上：
-
-- **标注与对比合成（Callouts & before/after）**：在真实截图、照片或编程图上叠加清晰的矢量序号徽章、箭头、高亮框、局部放大镜或左右前后对比层（[capture-and-composites.md](skills/illustration/references/capture-and-composites.md#callouts-and-before-after-add-on)）。
-- **零依赖 TSX 框组件**（`skills/illustration/assets/frames/`）：纯内联样式、无 Hook 依赖，无需 Tailwind 或额外运行库即可离线渲染：
-  - [`DeviceFrames.tsx`](skills/illustration/assets/frames/DeviceFrames.tsx) — `MacBookProFrame`、`IPadProFrame`、`IPhone16ProFrame`、`ScaledScreen`
-  - [`MacWindowFrame.tsx`](skills/illustration/assets/frames/MacWindowFrame.tsx) — 响应式 macOS 应用/浏览器窗口外框（浅色/深色）
-  - [`TerminalFrame.tsx`](skills/illustration/assets/frames/TerminalFrame.tsx) — 清晰的终端命令与高亮日志外框
-  - [`XPostCard.tsx`](skills/illustration/assets/frames/XPostCard.tsx) — 还原 X / Twitter 排版规范的引文证据卡片
+| [`DeviceFrames.tsx`](skills/illustration/assets/frames/DeviceFrames.tsx) | `MacBookProFrame`、`IPadProFrame`、`IPadMiniFrame`、`IPhone16ProFrame`、`ScaledScreen` | 产品界面截图、多端演示 |
+| [`MacWindowFrame.tsx`](skills/illustration/assets/frames/MacWindowFrame.tsx) | `MacWindowFrame` | Web 控制台、代码 Diff、对话卡片、`STUDIO.md` 预览 |
+| [`TerminalFrame.tsx`](skills/illustration/assets/frames/TerminalFrame.tsx) | `TerminalFrame`、`TerminalLine` | CLI 安装命令、运行轨迹、压测日志 |
+| [`XPostCard.tsx`](skills/illustration/assets/frames/XPostCard.tsx) | `XPostCard`、`XMediaItem`、`XQuotedPost`、`XPostMetrics` | 1:1 X / Twitter 详情与信息流卡片（含引用与 1–4 格多图/视频） |
 
 ---
 
-## 参考图驱动视觉定调
+## 核心机制
 
-动笔前按 [visual-direction.md](skills/illustration/references/visual-direction.md) 锁定视觉系统：
-
-1. 优先复用当前项目的已有配图或品牌页面，保持天然统一。
-2. 其次检索精选风格库（如 [`wildcrane-ai/carousel-styles`](https://github.com/wildcrane-ai/carousel-styles) 或 `akb template search`），或按对应模式查阅 1–2 张高审美公开编辑标杆。
-3. 提炼 5 项视觉基因并在同组配图间保持一致，导出后在目标阅读宽度下核验细节。
-
-### 工具链自适应
-
-- **AI 生图 / 改图**：优先调用宿主 Agent 或 MCP 原生生图能力；不可用时检测并使用 `akb tool image`；两者均不可用或失败时直接平滑回退到编程视觉（底图排字或图形合成）。
-- **代码视觉渲染**：安装了 `akb` 时调用 `akb tool capture`，否则使用本地无头 Chromium / Playwright 渲染。
-
----
-
-## 示例效果
-
-以下 3 张示例图由本 Skill 为一篇「AI Agent 工具路由架构」技术博客生成，横跨 3 种不同模式并统一锚定同一套瑞士编辑网格与配色体系：
-
-| 图形合成（Graphic composition） | 数据图表（Data chart） | 终端卡片（`TerminalFrame`） |
-| --- | --- | --- |
-| ![架构对比示例](examples/fig-01-architecture.webp) | ![基准测试图表](examples/fig-02-benchmark.webp) | ![终端执行日志](examples/fig-03-terminal.webp) |
+- **参考图优先（Reference-First）**（[`visual-direction.md`](skills/illustration/references/visual-direction.md)）：优先复用项目既有视觉、精选风格库（`akb template search`、[`wildcrane-ai/carousel-styles`](https://github.com/wildcrane-ai/carousel-styles)）或公开高审美编辑标杆，锁定网格、字体、60/30/10 配色、线条质感与视觉焦点 5 项基因，彻底摆脱“圆角白卡片”模板味。
+- **结构准确、删小字与社媒友好**：一图一意、核对每个实体与数据比例，拒绝蚂蚁小字（要么清晰大字，要么不放字），面向社媒配图避免显式域名/外链，并在成品旁保留可编辑源文件。
+- **环境自适应工具链**：
+  - **AI 生图回退链**：优先使用宿主 Agent 原生或 MCP 生图能力，其次回退 `akb tool image`，均不可用时优雅降级为编程化 HTML/SVG/TSX 视觉。
+  - **代码渲染**：安装 WildCrane CLI 时离线调用 `akb tool capture`，否则回退本地无头 Chromium / Playwright。
 
 ---
 
 ## 内置图片压缩
 
-`skills/illustration/scripts/compress-images.mjs` 会自动检测本地可用编码器（`sharp`、`cwebp`、ImageMagick、`ffmpeg`、Python Pillow、macOS `sips` 或 `uv-pillow`），将最终成图无损/高质量压缩为 WebP（或按需指定 JPG/PNG）：
+`skills/illustration/scripts/compress-images.mjs` 自动检测本机可用后端（`sharp`、`cwebp`、ImageMagick、`ffmpeg`、Python Pillow、macOS `sips` 或 `uv-pillow`），将静态输出压缩为 WebP（或 JPG/PNG）：
 
 ```sh
 node skills/illustration/scripts/compress-images.mjs fig-01.png fig-02.png
-node skills/illustration/scripts/compress-images.mjs ./images --format webp --max-width 1600 --quality 85
+node skills/illustration/scripts/compress-images.mjs ./images --out ./webp --format webp --max-width 1200 --quality 86
 ```
 
 ---
 
-## 目录结构
+## 仓库结构
 
 ```text
 skills/illustration/
-├── SKILL.md                              # 模式路由表、可叠加组件与通用铁律
+├── SKILL.md                              # 模式路由表、叠加组件与核心铁律
 ├── references/
-│   ├── visual-direction.md               # 参考图优先的视觉定调流程
-│   ├── capture-and-composites.md         # 软件截图、真实照片与标注对比合成
-│   ├── code-visuals.md                   # 图形合成、数据图表、终端/代码卡片与引文摘录
-│   └── ai-and-memes.md                   # 生图优先级与回退链、Meme 二创与创意艺术
+│   ├── visual-direction.md               # 参考图驱动视觉定调流程
+│   ├── capture-and-composites.md         # 软件截图、真实照片与标注叠加
+│   ├── code-visuals.md                   # 综合图形、数据图表、终端与引文卡片
+│   └── ai-and-memes.md                   # 生图回退链、Meme 二创与 AI 创意艺术
 ├── assets/frames/
-│   ├── DeviceFrames.tsx                  # MacBook Pro、iPad Pro、iPhone 16 Pro 与 ScaledScreen
-│   ├── MacWindowFrame.tsx                # 响应式 macOS 窗口外框
-│   ├── TerminalFrame.tsx                 # 终端命令与日志外框
+│   ├── DeviceFrames.tsx                  # MacBook Pro、iPad Pro、iPad mini、iPhone 16 Pro 与 ScaledScreen
+│   ├── MacWindowFrame.tsx                # 响应式 macOS 应用/浏览器窗口框
+│   ├── TerminalFrame.tsx                 # 终端命令与日志框
 │   └── XPostCard.tsx                     # X / Twitter 帖子卡片
 └── scripts/
     └── compress-images.mjs               # 多后端 WebP/JPG/PNG 图片压缩脚本
@@ -136,9 +175,9 @@ skills/illustration/
 
 ## 在 WildCrane 中使用
 
-本 Skill 已内置于 WildCrane 官方 **博客文章（`blog-post`）** 工作室中，将选题大纲、配图审阅与正文交付串成一条顺畅的工作流。访问 [wildcrane.ai](https://wildcrane.ai) 了解更多。
+本 Skill 已内置于 WildCrane 官方 **博客文章（`blog-post`）** 与 **软件开发（`coding`）** 工作室，覆盖文章配图与界面设计预审。了解更多请访问 [wildcrane.ai](https://wildcrane.ai)。
 
----
+<sub>素材署名：样图 02 摄影作者 Nadir Balcikli（Unsplash / CC0）；样图 03 梗图底板源自 Imgflip（Drake Hotline Bling）。</sub>
 
 ## 开源协议
 

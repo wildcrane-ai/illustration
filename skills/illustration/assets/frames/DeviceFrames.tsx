@@ -50,23 +50,30 @@ const camLensStyle = (size: number): CSSProperties => ({
   boxShadow: "0 0 0 0.5px rgba(136, 146, 160, 0.52)",
 });
 
-function SignalAndBattery({
+function WifiAndBattery({
   size = 12,
   color = "currentColor",
-  showSignal = true,
+  showSignal = false,
+  showWifi = true,
 }: {
   size?: number;
   color?: string;
   showSignal?: boolean;
+  showWifi?: boolean;
 }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: Math.round(size * 0.45), color }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: Math.round(size * 0.5), color }}>
       {showSignal && (
         <svg height={size} viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
           <rect x="0" y="8" width="3" height="4" rx="1" />
           <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
           <rect x="10" y="3" width="3" height="9" rx="1" />
           <rect x="15" y="0" width="3" height="12" rx="1" />
+        </svg>
+      )}
+      {showWifi && (
+        <svg height={size} viewBox="0 0 17 12" fill="currentColor" aria-hidden="true">
+          <path d="M8.5 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.6-2a5.5 5.5 0 0 1 7.2 0l1.2-1.3a7.3 7.3 0 0 0-9.6 0l1.2 1.3Zm-2.5-2.6a9.3 9.3 0 0 1 12.2 0l1.2-1.3a11.1 11.1 0 0 0-14.6 0l1.2 1.3Z" />
         </svg>
       )}
       <svg height={size} viewBox="0 0 27 13" fill="currentColor" aria-hidden="true">
@@ -215,8 +222,184 @@ export function MacBookProFrame({
   );
 }
 
-/** iPad Pro (11" proportion) frame in portrait or landscape orientation. */
+/**
+ * Authentic Apple iPad Pro M4 frame (13-inch 281.6×215.5 mm or 11-inch 249.7×177.5 mm)
+ * with ultra-slim uniform black glass bezel, crisp flat-edge aluminum chassis,
+ * refined continuous corner radius, and landscape TrueDepth camera cluster.
+ */
 export function IPadProFrame({
+  width = 880,
+  model = "13-inch",
+  orientation = "landscape",
+  finish = "space-black",
+  statusBar = true,
+  statusTone = "dark",
+  time = "9:41",
+  date = "Tue Dec 30",
+  screenBackground = "#ffffff",
+  style,
+  children,
+}: {
+  width?: number;
+  model?: "13-inch" | "11-inch";
+  orientation?: "portrait" | "landscape";
+  finish?: "space-black" | "silver";
+  statusBar?: boolean;
+  statusTone?: "light" | "dark";
+  time?: string;
+  date?: string;
+  screenBackground?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
+  const [shortMm, longMm] = model === "13-inch" ? [215.5, 281.6] : [177.5, 249.7];
+  const ratio = orientation === "landscape" ? longMm / shortMm : shortMm / longMm;
+  const longPx = orientation === "landscape" ? width : Math.round(width * (longMm / shortMm));
+
+  // Real iPad Pro M4 proportions: ~8mm bezel on 281.6mm (~2.5%), ~13mm outer corner radius (~4.1%)
+  const bezel = Math.max(9, Math.round(longPx * (model === "13-inch" ? 0.024 : 0.028)));
+  const outerRadius = Math.max(16, Math.round(longPx * (model === "13-inch" ? 0.04 : 0.046)));
+  const innerRadius = Math.max(10, outerRadius - bezel + 5);
+
+  const ink = statusTone === "light" ? "rgba(255,255,255,0.92)" : "#14161A";
+  const rimOuter =
+    finish === "silver"
+      ? "inset 0 0 0 1px rgba(214,218,226,0.95), inset 0 0 0 2.5px rgba(154,158,168,0.85)"
+      : "inset 0 0 0 1px rgba(120,124,134,0.72), inset 0 0 0 2.5px rgba(42,44,50,0.92)";
+  const keyBg =
+    finish === "silver"
+      ? "linear-gradient(90deg, #9da1ab, #e6e8ee 45%, #848891)"
+      : "linear-gradient(90deg, #2b2d33, #666a73 45%, #202227)";
+  const keyStyle: CSSProperties = {
+    position: "absolute",
+    background: keyBg,
+    borderRadius: 1,
+    pointerEvents: "none",
+  };
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        width,
+        aspectRatio: `${orientation === "landscape" ? longMm : shortMm} / ${orientation === "landscape" ? shortMm : longMm}`,
+        padding: bezel,
+        borderRadius: outerRadius,
+        background: "#0B0C0F",
+        boxSizing: "border-box",
+        boxShadow: `${rimOuter}, 0 32px 64px -18px rgba(15,20,28,0.32), 0 6px 18px -4px rgba(15,20,28,0.12)`,
+        ...style,
+      }}
+    >
+      {/* Hardware buttons: Landscape (Power top-left side, Volume upper-left top) / Portrait (Power top-right, Volume upper-right side) */}
+      {orientation === "landscape" ? (
+        <>
+          <span aria-hidden="true" style={{ ...keyStyle, left: -2, top: "8.5%", width: 2, height: "6.5%" }} />
+          <span aria-hidden="true" style={{ ...keyStyle, top: -2, left: "7.5%", width: "4.6%", height: 2 }} />
+          <span aria-hidden="true" style={{ ...keyStyle, top: -2, left: "13.2%", width: "4.6%", height: 2 }} />
+        </>
+      ) : (
+        <>
+          <span aria-hidden="true" style={{ ...keyStyle, top: -2, right: "8.5%", width: "6.5%", height: 2 }} />
+          <span aria-hidden="true" style={{ ...keyStyle, right: -2, top: "7.5%", width: 2, height: "4.6%" }} />
+          <span aria-hidden="true" style={{ ...keyStyle, right: -2, top: "13.2%", width: 2, height: "4.6%" }} />
+        </>
+      )}
+
+      {/* Subtle landscape TrueDepth camera + ambient sensor embedded inside the slim black bezel */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          display: "flex",
+          flexDirection: orientation === "landscape" ? "row" : "column",
+          alignItems: "center",
+          gap: Math.max(4, Math.round(bezel * 0.34)),
+          ...(orientation === "landscape"
+            ? { top: Math.round(bezel * 0.28), left: "50%", transform: "translateX(-50%)" }
+            : { right: Math.round(bezel * 0.28), top: "50%", transform: "translateY(-50%)" }),
+        }}
+      >
+        <span
+          style={{
+            width: Math.max(3, Math.round(bezel * 0.2)),
+            height: Math.max(3, Math.round(bezel * 0.2)),
+            borderRadius: "50%",
+            background: "#1C1E24",
+          }}
+        />
+        <span style={camLensStyle(Math.max(5, Math.round(bezel * 0.38)))} />
+        <span
+          style={{
+            width: Math.max(3, Math.round(bezel * 0.2)),
+            height: Math.max(3, Math.round(bezel * 0.2)),
+            borderRadius: "50%",
+            background: "#1C1E24",
+          }}
+        />
+      </div>
+
+      {/* Edge-to-edge Tandem OLED display */}
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          borderRadius: innerRadius,
+          overflow: "hidden",
+          background: screenBackground,
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        {statusBar && (
+          <div
+            aria-hidden="true"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "7px 20px 4px",
+              fontSize: Math.max(11, Math.round(longPx * 0.0135)),
+              fontWeight: 600,
+              fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif",
+              color: ink,
+              flexShrink: 0,
+            }}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <span>{time}</span>
+              {date && <span style={{ fontWeight: 500, opacity: 0.78 }}>{date}</span>}
+            </span>
+            <WifiAndBattery size={Math.max(10, Math.round(longPx * 0.012))} color={ink} showWifi={true} />
+          </div>
+        )}
+
+        <div style={{ position: "relative", flex: 1, minHeight: 0, overflow: "hidden" }}>
+          {children}
+        </div>
+
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            left: "50%",
+            bottom: 7,
+            transform: "translateX(-50%)",
+            width: ratio > 1 ? "28%" : "36%",
+            height: 4,
+            borderRadius: 999,
+            background: statusTone === "light" ? "rgba(255,255,255,0.42)" : "rgba(20,22,26,0.22)",
+            pointerEvents: "none",
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Apple iPad mini (8.3", 195.4 × 134.8 mm proportion) frame with wider proportional bezel and rounder corners. */
+export function IPadMiniFrame({
   width = 460,
   orientation = "portrait",
   statusBar = true,
@@ -235,8 +418,8 @@ export function IPadProFrame({
   style?: CSSProperties;
   children: ReactNode;
 }) {
-  const bezel = Math.max(10, Math.round(width * 0.036));
-  const outerRadius = Math.max(20, Math.round(width * 0.075));
+  const bezel = Math.max(11, Math.round(width * 0.04));
+  const outerRadius = Math.max(22, Math.round(width * 0.074));
   const innerRadius = Math.max(12, outerRadius - bezel + 2);
   const ink = statusTone === "light" ? "rgba(255,255,255,0.9)" : "#14161a";
   const keyStyle: CSSProperties = {
@@ -251,7 +434,7 @@ export function IPadProFrame({
       style={{
         position: "relative",
         width,
-        aspectRatio: orientation === "portrait" ? "177.5 / 249.7" : "249.7 / 177.5",
+        aspectRatio: orientation === "portrait" ? "134.8 / 195.4" : "195.4 / 134.8",
         padding: bezel,
         borderRadius: outerRadius,
         background: "linear-gradient(135deg, #27292f 0%, #0e0f12 40%, #22242a 100%)",
@@ -267,11 +450,11 @@ export function IPadProFrame({
       <span
         aria-hidden="true"
         style={{
-          ...camLensStyle(Math.max(5, Math.round(bezel * 0.48))),
+          ...camLensStyle(Math.max(5, Math.round(bezel * 0.44))),
           position: "absolute",
           ...(orientation === "landscape"
-            ? { top: Math.round(bezel * 0.26), left: "50%", transform: "translateX(-50%)" }
-            : { top: "50%", right: Math.round(bezel * 0.26), transform: "translateY(-50%)" }),
+            ? { top: "50%", left: Math.round(bezel * 0.28), transform: "translateY(-50%)" }
+            : { top: Math.round(bezel * 0.28), left: "50%", transform: "translateX(-50%)" }),
         }}
       />
 
@@ -303,7 +486,7 @@ export function IPadProFrame({
             }}
           >
             <span>{time}</span>
-            <SignalAndBattery size={11} color={ink} />
+            <WifiAndBattery size={11} color={ink} showWifi={true} />
           </div>
         )}
 
@@ -443,7 +626,12 @@ export function IPhone16ProFrame({
             >
               <span style={camLensStyle(Math.max(7, Math.round(width * 0.028)))} />
             </span>
-            <SignalAndBattery size={Math.max(10, Math.round(width * 0.036))} color={ink} showSignal={false} />
+            <WifiAndBattery
+              size={Math.max(10, Math.round(width * 0.036))}
+              color={ink}
+              showSignal={false}
+              showWifi={false}
+            />
           </div>
         )}
 
