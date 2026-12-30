@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Open-source Agent Skill for accurate, low-density, publication-ready illustrations.</strong><br>
-  Routes every visual to the right medium across 8 base modes and 2 composable add-ons, with reference-first visual direction, zero-dependency TSX frames, and built-in WebP compression.
+  Routes every visual to the right medium across 11 base modes, 6 optional style presets, and 2 composable add-ons, with reference-first visual direction, zero-dependency TSX frames, and built-in WebP compression.
 </p>
 
 <p align="center">
@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="#quick-start">Quick Start</a> ·
-  <a href="#8-visual-modes">8 Visual Modes</a> ·
+  <a href="#11-visual-modes">11 Visual Modes</a> ·
+  <a href="#style-presets">Style Presets</a> ·
   <a href="#frames--add-ons">Frames &amp; Add-ons</a> ·
   <a href="#how-it-works">How It Works</a> ·
   <a href="#built-in-compression">Compression</a> ·
@@ -30,13 +31,13 @@ npx skills add wildcrane-ai/illustration
 
 Then prompt your agent:
 
-> Use the `illustration` skill to create 3 consistent visuals for this technical post: a workflow diagram, a benchmark bar chart, and a focused terminal snippet, compressed as WebP.
+> Use the `illustration` skill to create 3 consistent visuals for this technical post: an editorial doodle metaphor, a benchmark bar chart, and a focused terminal snippet, compressed as WebP.
 
 ---
 
-## 8 Visual Modes
+## 11 Visual Modes
 
-All samples below were produced with this skill for [WildCrane](https://wildcrane.ai) — crisp WebP assets compressed via `scripts/compress-images.mjs` (28–84 KB each, sized to fit each medium cleanly), with editable sources kept beside every output.
+All samples below were produced with this skill for [WildCrane](https://wildcrane.ai) — crisp WebP assets compressed via `scripts/compress-images.mjs`, with editable sources kept beside every output.
 
 <table>
   <tr>
@@ -65,35 +66,73 @@ All samples below were produced with this skill for [WildCrane](https://wildcran
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>5. Data chart</strong> · <a href="skills/illustration/references/code-visuals.md#data-chart">Guide</a><br>
-      <sub>Code-rendered zero-baseline chart using verified <code>STUDIO.md</code> line counts.</sub><br><br>
-      <img src="examples/05-data-chart.webp" alt="Zero-baseline horizontal bar chart of STUDIO.md line counts across WildCrane's 10 official Studios" />
+      <strong>5. Editorial doodle &amp; sketchnote</strong> · <a href="skills/illustration/references/ai-and-memes.md#editorial-doodle-and-sketchnote">Guide</a><br>
+      <sub>Hand-drawn black-ink metaphor with generous whitespace and sparse red-pen callouts.</sub><br><br>
+      <img src="examples/13-editorial-doodle.webp" alt="Hand-drawn editorial ink doodle of a minimalist figure pulling a Preview brake lever on a conveyor belt with red-pen notes" />
     </td>
     <td width="50%" valign="top">
-      <strong>6. Terminal, code &amp; chat</strong> · <a href="skills/illustration/references/code-visuals.md#terminal-code-and-chat-snippet">Guide</a><br>
-      <sub>Focused CLI trace inside <code>TerminalFrame</code> paired in an asymmetric split.</sub><br><br>
-      <img src="examples/06-terminal-frame.webp" alt="Asymmetric Swiss editorial split featuring a dark TerminalFrame CLI installation and WebP compression trace" />
+      <strong>6. Comic strip</strong> · <a href="skills/illustration/references/ai-and-memes.md#comic-strip">Guide</a><br>
+      <sub>Tight 2–4 panel visual story with locked cast, clean gutters, and crisp lettering.</sub><br><br>
+      <img src="examples/14-comic-strip.webp" alt="Three-panel editorial comic strip contrasting a 900-line diff avalanche with approving a visual Preview" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>7. Quote &amp; evidence excerpt</strong> · <a href="skills/illustration/references/code-visuals.md#quote-and-evidence-excerpt">Guide</a><br>
+      <strong>7. Vector spot illustration</strong> · <a href="skills/illustration/references/code-visuals.md#vector-spot-illustration">Guide</a><br>
+      <sub>Pure hand-authored SVG spot art — zero image APIs, sharp at every scale.</sub><br><br>
+      <img src="examples/15-vector-spot.webp" alt="Pure code SVG one-line origami crane with misregistered Risograph color blocks over a visual preview frame" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>8. Data chart</strong> · <a href="skills/illustration/references/code-visuals.md#data-chart">Guide</a><br>
+      <sub>Code-rendered zero-baseline chart using verified <code>STUDIO.md</code> line counts.</sub><br><br>
+      <img src="examples/05-data-chart.webp" alt="Zero-baseline horizontal bar chart of STUDIO.md line counts across WildCrane's 10 official Studios" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>9. Terminal, code &amp; chat</strong> · <a href="skills/illustration/references/code-visuals.md#terminal-code-and-chat-snippet">Guide</a><br>
+      <sub>Focused CLI trace inside <code>TerminalFrame</code> paired in an asymmetric split.</sub><br><br>
+      <img src="examples/06-terminal-frame.webp" alt="Asymmetric Swiss editorial split featuring a dark TerminalFrame CLI installation and WebP compression trace" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>10. Quote &amp; evidence excerpt</strong> · <a href="skills/illustration/references/code-visuals.md#quote-and-evidence-excerpt">Guide</a><br>
       <sub>Authentic X Post Detail card sized naturally with no outer backdrop.</sub><br><br>
       <img src="examples/07-x-post-card.webp" alt="WildCrane thesis excerpt rendered in an authentic edge-to-edge XPostCard" />
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
-      <strong>8. Graphic composition</strong> <em>(default)</em> · <a href="skills/illustration/references/code-visuals.md#graphic-composition">Guide</a><br>
+      <strong>11. Graphic composition</strong> <em>(default)</em> · <a href="skills/illustration/references/code-visuals.md#graphic-composition">Guide</a><br>
       <sub>Airy editorial diagrams and 2D/3D slide visuals with 1–3 word micro-labels.</sub><br><br>
       <img src="examples/08-graphic-composition.webp" alt="Swiss architectural diagram comparing an ad-hoc agent loop against WildCrane Studio visual Preview checkpoints" />
+    </td>
+    <td width="50%" valign="middle">
+      <strong>Mode &times; Style Presets</strong> · <a href="skills/illustration/references/styles.md">styles.md</a><br><br>
+      <sub>Modes stay orthogonal by medium and structure. Layer any optional preset from <a href="#style-presets">Style Presets</a> across sibling visuals to lock ground, linework, palette, and craft without bloating the mode table.</sub>
     </td>
   </tr>
 </table>
 
 ---
 
+## Style Presets
+
+Optional lightweight recipes in [`skills/illustration/references/styles.md`](skills/illustration/references/styles.md) that pair with any base mode when no external brand reference is supplied:
+
+| Preset | Signature look | Best modes |
+| --- | --- | --- |
+| **Ink doodle & red-pen notes** | Pure `#FFFFFF` ground, wobbly black ink, 40%–60% footprint, sparse vermilion/cobalt callouts | Editorial doodle & sketchnote, Comic strip |
+| **Notion minimal linework** | Crisp white ground, uniform monochrome strokes with flat neutral fills and one muted accent | Editorial doodle & sketchnote, Vector spot illustration |
+| **Engineering blueprint** | Paper grid or deep navy technical ground, architectural hairlines, cobalt/white drafting ink | Graphic composition, Vector spot illustration |
+| **Whiteboard sketch** | Matte white board, marker/Rough.js strokes, soft highlighter fills, loose directional arrows | Graphic composition, Editorial doodle & sketchnote |
+| **One-line & Risograph** | Continuous mono-weight SVG linework over slightly misregistered flat Riso color blocks | Vector spot illustration, Creative art |
+| **Dark technical duotone** | Obsidian `#0B0D12` ground, `1px` structural hairlines, silver ink with one luminous accent | Graphic composition, Vector spot illustration, Terminal snippets |
+
+---
+
 ## Frames & Add-ons
 
-Layer zero-dependency TSX frames (`skills/illustration/assets/frames/`) or vector callouts onto any base mode only when they sharpen comprehension. `MacBookProFrame`, `TerminalFrame`, and `XPostCard` are shown in Modes 1, 6, and 7 above; the remaining frames and callout overlay are shown below:
+Layer zero-dependency TSX frames (`skills/illustration/assets/frames/`) or vector callouts onto any base mode only when they sharpen comprehension. `MacBookProFrame`, `TerminalFrame`, and `XPostCard` are shown in Modes 1, 9, and 10 above; the remaining frames and callout overlay are shown below:
 
 <table>
   <tr>
@@ -133,7 +172,7 @@ Layer zero-dependency TSX frames (`skills/illustration/assets/frames/`) or vecto
 
 ## How It Works
 
-- **Reference-first visual direction** ([`visual-direction.md`](skills/illustration/references/visual-direction.md)): Anchors every visual or series in project assets, curated style catalogs (`akb template search`, [`wildcrane-ai/carousel-styles`](https://github.com/wildcrane-ai/carousel-styles)), or open-web editorial benchmarks — extracting 5 concrete tokens (grid, typography, 60/30/10 palette, surface craft, focal hierarchy) and banning generic rounded-card AI templates.
+- **Reference-first visual direction** ([`visual-direction.md`](skills/illustration/references/visual-direction.md)): Anchors every visual or series in project assets, curated style catalogs (`akb template search`, [`wildcrane-ai/carousel-styles`](https://github.com/wildcrane-ai/carousel-styles)), built-in [`styles.md`](skills/illustration/references/styles.md) presets, or open-web editorial benchmarks — extracting 5 concrete tokens (grid, typography, 60/30/10 palette, surface craft, focal hierarchy) and banning generic rounded-card AI templates.
 - **Factual fidelity, legible type & social-safe branding**: One idea per canvas, verified labels and scales, no ant-sized micro-copy, no bare URLs inside social graphics, and editable sources saved beside every compressed asset.
 - **Environment-adaptive tooling**:
   - **AI image generation**: Uses the host agent's native or MCP image tool first, falls back to `akb tool image`, and degrades cleanly to programmatic HTML/SVG/TSX when neither is available.
@@ -159,9 +198,10 @@ skills/illustration/
 ├── SKILL.md                              # Mode routing table, add-ons & core rules
 ├── references/
 │   ├── visual-direction.md               # Reference-first visual system workflow
+│   ├── styles.md                         # Optional Mode × Style lightweight presets
 │   ├── capture-and-composites.md         # Screenshots, real photos & callout overlays
-│   ├── code-visuals.md                   # Graphic compositions, charts, snippets & quotes
-│   └── ai-and-memes.md                   # Image fallback order, meme remixes & AI art
+│   ├── code-visuals.md                   # Graphic compositions, vector spot art, charts, snippets & quotes
+│   └── ai-and-memes.md                   # Image fallback order, memes, AI art, editorial doodles & comics
 ├── assets/frames/
 │   ├── DeviceFrames.tsx                  # MacBook Pro, iPad Pro, iPad mini, iPhone 16 Pro & ScaledScreen
 │   ├── MacWindowFrame.tsx                # Responsive macOS app/browser window frame

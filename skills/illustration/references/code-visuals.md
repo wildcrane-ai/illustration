@@ -7,8 +7,16 @@ Default fallback when no specialized mode matches—covers slide-like combinatio
 - **Airy editorial storytelling**: build HTML/CSS/SVG or TSX compositions (or Canvas/Three.js when true 3D perspective clarifies spatial structure) with the clarity of a strong editorial slide—generous whitespace, clear visual hierarchy, simple geometry, and clean connectors rather than dense grids of nested cards.
 - **Exact structure**: verify every entity, containment boundary, grouping, and arrow direction against the source text before drawing so hierarchy and ownership match exactly.
 - **Micro labels**: keep node, badge, and diagram labels to 1–3 words; leave full explanations and long code blocks in surrounding prose.
-- **Style range**: match the publication context (editorial slide, clean wireframe, technical blueprint, hand-drawn sketch via Rough.js, or isometric 3D) while staying restrained and uniform across sibling visuals.
+- **Style range**: match the publication context (editorial slide, clean wireframe, technical blueprint, whiteboard sketch via Rough.js, or isometric 3D; see [styles.md](styles.md)) while staying restrained and uniform across sibling visuals.
 - **Reusable window chrome**: wrap embedded app previews or panels in the responsive `MacWindowFrame` from `../assets/frames/MacWindowFrame.tsx` when window framing helps structure the composition.
+
+## Vector spot illustration
+
+Lightweight conceptual illustrations authored directly as clean, editable SVG/TSX without calling external image models.
+
+- **Pure vector craft**: build recognizable conceptual silhouettes, objects, or editorial emblems from deliberate SVG paths with consistent stroke weight, clean geometry, and optical alignment—never embed traced raster blobs.
+- **Restrained palette and style**: pair 2–4 flat or duotone colors with one clear visual idiom (such as Notion minimal linework, continuous one-line with Risograph color blocks, bold pop geometry, or dark technical duotone from [styles.md](styles.md)).
+- **Scale-safe clarity**: strip fine decorative clutter that collapses at thumbnail width and verify legibility at both full canvas and compact spot size.
 
 ## Data chart
 

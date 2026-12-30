@@ -1,11 +1,11 @@
 ---
 name: illustration
-description: Choose the right visual mode and produce accurate, low-density, web-compressed illustrations—screenshots with device/window frames, photos, meme remixes, AI art, data charts, code/terminal snippets, quote/X cards, and slide-like 2D/3D code graphics—for articles, docs, product pages, and social posts.
+description: Choose the right visual mode and optional style preset to produce accurate, low-density, web-compressed illustrations—screenshots with device/window frames, photos, meme remixes, AI art, editorial doodles and sketchnotes, comic strips, vector spot art, data charts, code/terminal snippets, quote/X cards, and slide-like 2D/3D code graphics—for articles, docs, product pages, and social posts.
 ---
 
 # Illustration
 
-Select the best visual mode for the context, layer optional frames or callouts when helpful, and produce accurate, low-density, web-ready illustrations.
+Select the best visual mode for the context, optionally apply a style preset or frame/callout add-on, and produce accurate, low-density, web-ready illustrations.
 
 ## Mode selection
 
@@ -16,7 +16,10 @@ Pick the base mode that matches the subject and available sources; fall back to 
 | Real product UI (with or without source code) | Software screenshot | [capture-and-composites.md](references/capture-and-composites.md#software-screenshot) |
 | Real people, places, hardware, or scenes | Real photo | [capture-and-composites.md](references/capture-and-composites.md#real-photo) |
 | Cultural humor or relatable punchline | Meme remix | [ai-and-memes.md](references/ai-and-memes.md#meme-remix) |
-| Editorial covers, visual metaphors, or art scenes | Creative art | [ai-and-memes.md](references/ai-and-memes.md#creative-art) |
+| Editorial covers, mood pieces, or art scenes | Creative art | [ai-and-memes.md](references/ai-and-memes.md#creative-art) |
+| Abstract concepts, cognitive turns, or visual study notes | Editorial doodle & sketchnote | [ai-and-memes.md](references/ai-and-memes.md#editorial-doodle-and-sketchnote) |
+| Sequential narratives, before/after arcs, or 2–4 panel explainers | Comic strip | [ai-and-memes.md](references/ai-and-memes.md#comic-strip) |
+| Lightweight conceptual spot art, icons, or empty-state visuals | Vector spot illustration | [code-visuals.md](references/code-visuals.md#vector-spot-illustration) |
 | Quantitative metrics, trends, or benchmarks | Data chart | [code-visuals.md](references/code-visuals.md#data-chart) |
 | CLI output, code diffs, or prompt/chat exchanges | Terminal, code & chat snippet | [code-visuals.md](references/code-visuals.md#terminal-code-and-chat-snippet) |
 | Highlighted paper, X post, or document passages | Quote & evidence excerpt | [code-visuals.md](references/code-visuals.md#quote-and-evidence-excerpt) |
@@ -31,7 +34,7 @@ Layer onto any base mode only when it sharpens comprehension:
 
 ## Visual direction (reference-first)
 
-Before authoring code or prompts, anchor the visual system in a real reference per [visual-direction.md](references/visual-direction.md): reuse project visuals or curated style catalogs (`akb template search`, open-source style kits) first, or inspect 1–2 high-taste open-web references for the chosen mode, extract their grid, typography, palette, surface craft, and focal hierarchy, and avoid generic rounded-card AI templates.
+Before authoring code or prompts, anchor the visual system per [visual-direction.md](references/visual-direction.md): reuse project visuals or curated style catalogs (`akb template search`, open-source style kits) first, pick an optional named preset from [styles.md](references/styles.md), or inspect 1–2 high-taste open-web references for the chosen mode, extract their grid, typography, palette, surface craft, and focal hierarchy, and avoid generic rounded-card AI templates.
 
 ## Core rules
 

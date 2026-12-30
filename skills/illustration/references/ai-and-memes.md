@@ -1,4 +1,4 @@
-# AI art and meme remixes
+# AI art, doodles, comics, and meme remixes
 
 ## Image-generation fallback order
 
@@ -17,3 +17,15 @@
 - **Use for metaphor and mood**: reserve AI image generation (per the fallback order above) for editorial covers, conceptual metaphors, and atmospheric scenes—never for exact architecture diagrams, data charts, or product UI.
 - **Consistent art direction**: lock a shared medium, palette, lighting, and negative constraints across sibling visuals, passing reference images when supported so multiple illustrations read as one series.
 - **Calm composition**: favor one focal subject with generous negative space, and avoid baking small or dense text into generated pixels.
+
+## Editorial doodle and sketchnote
+
+- **Active visual metaphor**: turn one abstract judgment or cognitive shift into a concrete physical action performed by an original minimalist figure or prop—never paste a passive mascot in a corner or copy a third-party trademarked character.
+- **Clean ink and breathing room**: use a pure white or soft paper ground, loose hand-drawn black linework, generous whitespace (main subject occupies 40%–60% of the frame), and sparse handwritten callouts in one or two contrasting ink accents.
+- **Plan before rendering**: pick the core metaphor and short 1–3 word annotations first; render with AI image generation (or editable SVG/Rough.js ink sketches when exact typography or diagram accuracy is critical) and overlay crisp labels when generated handwriting blurs.
+
+## Comic strip
+
+- **Tight 2–4 panel arc**: devote the strip to one setup, contrast, or cause-and-effect twist so every panel reads clearly at feed width—avoid dense multi-page grids or walls of speech bubbles.
+- **Locked cast and gutter rhythm**: keep character silhouette, line weight, palette, and panel gutters consistent across frames (via a single multi-panel prompt or shared reference image), and avoid copying copyrighted characters.
+- **Crisp lettering**: keep speech or caption lines under 8 words per panel, and layer vector/HTML captions or speech bubbles over clean art whenever image models distort text.

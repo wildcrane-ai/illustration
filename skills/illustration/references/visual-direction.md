@@ -1,13 +1,15 @@
 # Visual direction (reference-first)
 
-Avoid designing from scratch on model defaults—anchor every visual or series to a real high-taste reference first.
+Avoid designing from scratch on model defaults—anchor every visual or series to a real high-taste reference or built-in style preset first.
 
 ## 1. Find a reference (in priority order)
 
 1. **Project or user context**: reuse existing project figures, brand pages, or user-supplied references first so new visuals belong to the same system.
 2. **Curated style catalogs**: search `akb template search --category carousel-style,og,ui` when `akb` CLI is available, or browse open-source style kits (such as `wildcrane-ai/carousel-styles`) to inspect proven grids, typography, and palettes.
-3. **Open-web benchmarks by mode** (favor direct, low-friction public sources over login-walled sites):
+3. **Built-in style presets**: when no external reference is supplied, pick one optional style preset from [styles.md](styles.md) and lock its tokens across sibling visuals.
+4. **Open-web benchmarks by mode** (favor direct, low-friction public sources over login-walled sites):
    - **Graphic compositions & diagrams**: Stripe Blog, Anthropic Research, Linear Changelog, Vercel Blog, Bartosz Ciechanowski, Are.na public channels.
+   - **Doodles, comics & vector spot art**: Notion illustrations, New Yorker cartoons, xkcd, Wait But Why, Are.na editorial illustration boards.
    - **Data charts**: Our World in Data, FT Visual Vocabulary, The Economist Graphic Detail, FlowingData, Observable Gallery.
    - **Product & terminal visuals**: Linear, Raycast, Warp, Zed, Supabase blogs/docs, Godly.
    - **Memes & photography**: Know Your Meme, Imgflip; Unsplash, Pexels, Wikimedia Commons.
